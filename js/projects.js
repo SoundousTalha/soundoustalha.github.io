@@ -21,6 +21,8 @@
      kind        e.g. 'Personal project', 'Course project'
      course      { code, name }  (code may be omitted)
      period      semester or year
+     subtitle    optional official subtitle, shown under the title
+     recognition optional award or recognition, shown on the card and in the case study
      summary     one or two sentences
      problem     the problem addressed
      features / featuresLabel, concepts, tech
@@ -77,11 +79,18 @@ window.PROJECTS = [
         show: true,
         icon: 'crowd',
         title: 'CrowdFlow AI',
+        subtitle: 'Predictive Computer Vision for Smart Infrastructure',
+        recognition: 'AI Showcase Featured Project, July 2026',
         featured: true,
         categories: ['ai'],
         status: 'prototype',
-        kind: 'Hackathon project',
-        period: '2026',
+        kind: 'Hackathon project, Kanz AI Training Hackathon',
+        period: 'July 2026',
+        cover: { src: 'images/projects/crowdflow/cover.webp', alt: 'CrowdFlow AI concept: a stadium control room showing the CrowdFlow AI welcome screen with crowd heat maps on side screens', position: 'center' },
+        images: [
+            { src: 'images/projects/crowdflow/cover.webp', alt: 'CrowdFlow AI concept visual: control room with the CrowdFlow AI welcome screen', caption: 'Concept visual: the CrowdFlow AI welcome screen' },
+            { src: 'images/projects/crowdflow/stadiums-interface.webp', alt: 'CrowdFlow AI prototype: Stadiums Interface listing monitored stadiums with live status', caption: 'Prototype interface: stadium directory' }
+        ],
         summary: 'A smart crowd-management concept for stadiums and large events that combines crowd monitoring, prediction and guidance for visitors.',
         problem: 'Congestion at stadiums and large-scale events creates delays and safety risks. CrowdFlow AI explores how AI could help organisers see congestion building and guide people along better routes.',
         featuresLabel: 'Concept features',
@@ -102,21 +111,42 @@ window.PROJECTS = [
         show: true,
         icon: 'travel',
         title: 'TripWise',
+        subtitle: 'Travel Planning Platform',
         featured: true,
         categories: ['software', 'databases'],
         status: 'completed',
-        kind: 'Course project',
+        kind: 'Academic team project',
         course: { code: 'CS2111', name: 'Web Application Development' },
         period: 'Fall 2025',
+        cover: { src: 'images/projects/tripwise/cover.webp', alt: 'TripWise on a laptop and a phone: the itinerary planner and the mobile home page', position: 'center' },
+        images: [
+            { src: 'images/projects/tripwise/cover.webp', alt: 'TripWise shown on a laptop and a phone', caption: 'Desktop itinerary planner and mobile home page' },
+            { src: 'images/projects/tripwise/itinerary-planner.webp', alt: 'TripWise itinerary planner with scheduled activities and the next-activity countdown', caption: 'Itinerary planner with the next-activity countdown' },
+            { src: 'images/projects/tripwise/budget-tracking.webp', alt: 'TripWise budget summary with four budget categories, total and remaining balance', caption: 'Budget tracking across four categories' },
+            { src: 'images/projects/tripwise/destination-discovery.webp', alt: 'TripWise destination page with curated destinations and Book Now buttons', caption: 'Destination discovery with one-click booking' },
+            { src: 'images/projects/tripwise/photo-gallery.webp', alt: 'TripWise travel inspiration photo gallery', caption: 'Travel inspiration gallery' },
+            { src: 'images/projects/tripwise/mobile-views.webp', alt: 'Three TripWise screens on phones: home, itineraries and destinations', caption: 'Responsive mobile layouts' }
+        ],
         summary: 'A full-stack travel planning platform for creating trips, managing itineraries, discovering destinations and tracking budgets.',
         features: [
-            'User registration and authentication with role-based access.',
-            'Trip and activity management for building itineraries.',
-            'Destination discovery and a photo gallery.',
-            'Budget tracking for each trip.',
-            'Responsive design backed by a MySQL database.'
+            'Registration and login with validation, session-based authentication, bcrypt password hashing and user and admin roles.',
+            'Trip management: create, edit and delete trips with destinations and dates.',
+            'Itinerary planner: activities scheduled by date and time with costs, plus a countdown to the next activity.',
+            'Budget tracking in four categories (activities, accommodation, food and transport) with real-time totals and remaining balance.',
+            'Destination discovery: curated destinations with one-click booking into the itinerary, and custom trip creation.',
+            'Photo gallery organised by category, with hover effects.',
+            'Responsive layouts with mobile navigation.'
         ],
-        tech: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL', 'AJAX', 'REST API'],
+        implementation: [
+            'PHP back end with RESTful API endpoints called through AJAX for login, registration, saving, loading and deleting trips.',
+            'MySQL database with three normalised tables (users, trips and activities) and two relationships; trip budgets are stored as JSON.',
+            'Prepared statements, ownership checks on all data access, and validation on both the client and the server.',
+            'Debounced API calls keep budget changes saved in real time without page reloads.'
+        ],
+        team: 'Developed as a team of three students for the Web Application Development course.',
+        tech: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL', 'AJAX', 'REST APIs'],
+        concepts: ['Full-stack development', 'Database normalisation', 'Responsive web design', 'Secure authentication', 'CRUD operations'],
+        note: 'Screenshots are from a local run of the application with sample trip data.',
         skills: ['javascript', 'php', 'sql', 'html', 'css', 'ajax', 'rest', 'responsive', 'mysql']
     },
     {
@@ -124,29 +154,49 @@ window.PROJECTS = [
         show: true,
         icon: 'leaf',
         title: 'GoGreen',
+        subtitle: 'A Smart Waste Disposal Guidance App with Gamified Rewards',
         categories: ['software'],
         status: 'in-progress',
-        kind: 'Team course project',
+        kind: 'Academic team project',
         course: { code: 'CS3151', name: 'Software Engineering' },
         period: 'Fall 2026',
-        summary: 'A sustainability app designed to help people make informed recycling and waste-disposal decisions.',
-        problem: 'People often don\'t know how to dispose of a specific item. GoGreen focuses on making that everyday decision easier with item-specific guidance.',
-        featuresLabel: 'Proposed features (not yet implemented)',
-        features: [
-            'Item-specific recycling and disposal guidance.',
-            'Nearby recycling drop-off locations.',
-            'Points and rewards, with partner vouchers.',
-            'AI-based item recognition as a future extension.'
+        cover: { src: 'images/projects/gogreen/cover.webp', alt: 'GoGreen prototype on three phones: home, disposal guidance and rewards catalogue', position: 'center' },
+        images: [
+            { src: 'images/projects/gogreen/cover.webp', alt: 'GoGreen prototype screens: home, disposal guidance and rewards', caption: 'Prototype: home, disposal guidance and rewards' },
+            { src: 'images/projects/gogreen/prototype-overview.webp', alt: 'GoGreen prototype with the mobile app beside the web portal', caption: 'Mobile app and web portal sharing one demonstration state' },
+            { src: 'images/projects/gogreen/map-qr-voucher.webp', alt: 'GoGreen prototype screens: drop-off map, disposal QR and voucher', caption: 'Drop-off map, disposal QR and voucher (demo codes)' },
+            { src: 'images/projects/gogreen/arabic-rtl.webp', alt: 'GoGreen prototype in Arabic with right-to-left layout', caption: 'Arabic right-to-left interface' },
+            { src: 'images/projects/gogreen/dropoff-verification.webp', alt: 'GoGreen web portal drop-off verification screen showing an accepted record', caption: 'Portal: drop-off verification' },
+            { src: 'images/projects/gogreen/partner-reports.webp', alt: 'GoGreen web portal partner reports with aggregated demo figures', caption: 'Portal: partner reports (illustrative demo values)' }
         ],
-        tech: ['Requirements engineering', 'Use case modeling', 'System architecture'],
-        skills: ['requirements', 'usecases', 'architecture', 'documentation'],
+        summary: 'A smart waste-disposal guidance app with gamified rewards, designed to help residents of Saudi cities find out how and where to dispose of everyday items.',
+        problem: 'Residents of Saudi cities lack quick, item-specific and local guidance on how and where to dispose of household waste. Existing apps offer either broad guidance or rewards for a narrow set of materials, but not both.',
+        featuresLabel: 'Proposed Release 1 features (shown in the prototype, not yet built)',
+        features: [
+            'Item search and category browsing with step-by-step disposal guidance.',
+            'Drop-off map showing nearby locations that accept the item.',
+            'Points for partner-verified disposals through a single-use disposal QR.',
+            'Progress, levels and badges.',
+            'Voucher redemption with in-store validation.',
+            'Arabic (right-to-left) and English throughout.',
+            'Web portal for drop-off verification, store validation, partner offers and reports, and content administration.'
+        ],
+        implementation: [
+            'Software Requirements Specification (PRE-FINAL v4.1): problem definition, requirements, nine use cases with testing criteria, architecture, detailed design and UI/UX.',
+            'Proposed architecture: a mobile app and web portal calling a REST API (modular monolith) backed by PostgreSQL with PostGIS.',
+            'Interactive prototype: one page that simulates the mobile app beside the web portal, using fictional demonstration data.',
+            'Automated walkthrough of the prototype in English and Arabic with Playwright.'
+        ],
+        tech: ['Requirements engineering', 'Use case modeling', 'System architecture', 'UML', 'Interactive prototyping'],
+        skills: ['requirements', 'usecases', 'architecture', 'documentation', 'uml'],
         contributions: [
             'Use cases and requirements-related work.',
             'System architecture.',
             'Software engineering documentation.',
             'Project presentations.'
         ],
-        team: 'Developed as a team. The project is in its design and documentation phase.'
+        team: 'Developed by a team of three students; all members contributed jointly to every section of the SRS.',
+        note: 'The prototype shows intended behaviour with fictional demonstration data. It is not a GoGreen build: no real partner, SMS, map or verification service is connected.'
     },
     {
         id: 'atm',

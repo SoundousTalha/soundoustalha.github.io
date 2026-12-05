@@ -177,7 +177,7 @@
     // Gallery: one card per project, all visible at once. The whole card opens the case study.
     const grid0 = $('#projectGrid');
     const coverOf = (p) => p.cover
-        ? '<img src="' + esc(p.cover.src) + '" alt="' + esc(p.cover.alt || '') + '" loading="lazy" width="1200" height="750">'
+        ? '<img src="' + esc(p.cover.src) + '" alt="' + esc(p.cover.alt || '') + '" loading="lazy" width="1200" height="750"' + (p.cover.position ? ' style="object-position:' + esc(p.cover.position) + '"' : '') + '>'
         : '<div class="pcard-art" aria-hidden="true"><svg viewBox="0 0 24 24">' + iconFor(p) + '</svg><span>' + esc(p.title) + '</span></div>';
     grid0.innerHTML = PROJECTS.map((p) => {
         const cats = (p.categories || []).map((c) => CATEGORIES[c]).filter(Boolean).join(', ');
@@ -190,6 +190,8 @@
             '<div class="pcard-body">' +
                 '<p class="pcard-meta"><strong>' + esc(cats) + '</strong><span>' + esc(metaOf(p)) + '</span></p>' +
                 '<h3><button type="button" class="pcard-open" data-project="' + esc(p.id) + '">' + esc(p.title) + '<span class="visually-hidden">: view project details</span></button></h3>' +
+                (p.subtitle ? '<p class="pcard-subtitle">' + esc(p.subtitle) + '</p>' : '') +
+                (p.recognition ? '<p class="pcard-award"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>' + esc(p.recognition) + '</p>' : '') +
                 '<p class="pcard-summary">' + esc(p.summary) + '</p>' +
                 '<ul class="pcard-tags" aria-label="Technologies">' + (p.tech || []).slice(0, 5).map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
                 '<div class="pcard-foot"><span class="pcard-more" aria-hidden="true">View details</span>' +
@@ -242,7 +244,8 @@
         if (!p) return;
         $('#modalKind').textContent = (p.categories || []).map((c) => CATEGORIES[c]).filter(Boolean).join(', ');
         $('#modalTitle').textContent = p.title;
-        const facts = [['Course', courseName(p)], ['Type', p.kind], ['When', p.period], ['Status', STATUS[p.status]]].filter(([, v]) => v);
+        const sub = $('#modalSubtitle'); sub.textContent = p.subtitle || ''; sub.hidden = !p.subtitle;
+        const facts = [['Course', courseName(p)], ['Type', p.kind], ['When', p.period], ['Status', STATUS[p.status]], ['Recognition', p.recognition]].filter(([, v]) => v);
         const imgs = p.images && p.images.length ? p.images : (p.cover ? [p.cover] : []);
         const gallery = imgs.length
             ? '<div class="cs-carousel" data-index="0" role="group" aria-roledescription="carousel" aria-label="' + esc(p.title) + ' screenshots">' +
