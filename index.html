@@ -263,16 +263,14 @@
             </div>
         </section>
 
-        <!-- ================= Projects: interactive showcase ================= -->
-        <!-- Rendered from js/projects.js (only entries with show: true) -->
+        <!-- ================= Projects: gallery ================= -->
+        <!-- Project gallery: rendered from js/projects.js -->
         <section id="projects" class="section" aria-labelledby="projects-title">
             <div class="wrap">
                 <h2 id="projects-title" class="section-title">Selected <span class="accent">projects</span></h2>
-                <p class="section-intro">Choose a project to see what it does, how it's built and where to find it.</p>
-                <div class="showcase">
-                    <div class="showcase-list" id="showcaseList" role="tablist" aria-label="Projects" aria-orientation="vertical"></div>
-                    <div class="showcase-panel" id="showcasePanel" role="tabpanel" aria-live="polite"></div>
-                </div>
+                <p class="section-intro">Select a project to see the full details, my role and more screenshots.</p>
+                <!-- Cards are rendered from js/projects.js: every project with show: true appears here, in list order. -->
+                <ul class="project-grid" id="projectGrid"></ul>
                 <noscript><p>Project details need JavaScript. My code is on <a href="https://github.com/SoundousTalha">GitHub</a>.</p></noscript>
             </div>
         </section>

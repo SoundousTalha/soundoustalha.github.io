@@ -3,7 +3,7 @@
    1. Header: theme, menu, active link
    2. (hero artwork is pure SVG and CSS)
    3. Skills: project links and typing code card
-   4. Project showcase and case studies
+   4. Project gallery and case studies
    5. Certificates and viewer
    6. Contact
    Content lives in js/projects.js and js/certificates.js.
@@ -116,8 +116,8 @@
         const b = e.target.closest('.chips button');
         if (!b) return;
         const used = skillUse[b.dataset.skill];
-        selectProject(used[0].id);
-        $('#projects').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        $('#card-' + used[0].id).scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        used.forEach((p) => selectProject(p.id));
         if (used.length > 1) toast(b.textContent + ' is used in ' + used.map((p) => p.title).join(' and '));
     });
 
@@ -158,7 +158,7 @@
     })();
 
     /* =====================================================
-       4. Project showcase
+       4. Project gallery
        ===================================================== */
     const ICONS = {
         ai: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
@@ -174,77 +174,87 @@
     const courseName = (p) => (p.course ? p.course.name : '');
     const metaOf = (p) => [courseName(p) || p.kind, p.period].filter(Boolean).join(', ');
 
-    const list = $('#showcaseList');
-    const panel = $('#showcasePanel');
-    list.innerHTML = PROJECTS.map((p, i) =>
-        '<button type="button" role="tab" class="show-tab" id="tab-' + esc(p.id) + '" data-id="' + esc(p.id) + '" aria-controls="showcasePanel" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : '') + '>' +
-            '<span class="show-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' + iconFor(p) + '</svg></span>' +
-            '<span class="show-title">' + esc(p.title) + '</span>' +
-            '<span class="show-sub">' + esc(p.status !== 'completed' ? STATUS[p.status] : metaOf(p)) + '</span>' +
-        '</button>'
-    ).join('');
-    const tabs = $$('.show-tab', list);
-
-    function renderPanel(p) {
-        const media = p.cover
-            ? '<img src="' + esc(p.cover.src) + '" alt="' + esc(p.cover.alt || '') + '" width="1200" height="744">'
-            : '<div class="panel-art" data-icon="' + esc(p.icon || '') + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + iconFor(p) + '</svg><span aria-hidden="true">' + esc(p.title) + '</span></div>';
-        const status = p.status !== 'completed' ? '<span class="panel-status">' + esc(STATUS[p.status] || '') + '</span>' : '';
+    // Gallery: one card per project, all visible at once. The whole card opens the case study.
+    const grid0 = $('#projectGrid');
+    const coverOf = (p) => p.cover
+        ? '<img src="' + esc(p.cover.src) + '" alt="' + esc(p.cover.alt || '') + '" loading="lazy" width="1200" height="750">'
+        : '<div class="pcard-art" aria-hidden="true"><svg viewBox="0 0 24 24">' + iconFor(p) + '</svg><span>' + esc(p.title) + '</span></div>';
+    grid0.innerHTML = PROJECTS.map((p) => {
+        const cats = (p.categories || []).map((c) => CATEGORIES[c]).filter(Boolean).join(', ');
+        const status = p.status !== 'completed' ? '<span class="pcard-status">' + esc(STATUS[p.status] || '') + '</span>' : '';
+        const shots = (p.images || []).length > 1 ? '<span class="pcard-shots">' + p.images.length + ' screenshots</span>' : '';
         const ext = (p.links || [])[0];
         const isGH = ext && /github\.com/.test(ext.url);
-        const cats = (p.categories || []).map((c) => CATEGORIES[c]).filter(Boolean).join(', ');
-        panel.setAttribute('aria-labelledby', 'tab-' + p.id);
-        panel.innerHTML =
-            '<div class="panel-media">' + media + status + '</div>' +
-            '<div class="panel-body">' +
-                '<p class="panel-meta"><strong>' + esc(cats) + '</strong><span>' + esc(metaOf(p)) + '</span></p>' +
-                '<h3>' + esc(p.title) + '</h3>' +
-                '<p>' + esc(p.summary) + '</p>' +
-                '<ul class="panel-tags">' + (p.tech || []).slice(0, 6).map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
-                '<div class="panel-actions">' +
-                    '<button type="button" class="btn btn-primary btn-small" data-project="' + esc(p.id) + '">Read the case study</button>' +
-                    (ext ? '<a class="btn btn-soft btn-small" href="' + esc(ext.url) + '" target="_blank" rel="noopener">' + (isGH ? GH + 'View code' : EXT + 'Kanz showcase') + '<span class="visually-hidden"> (opens in a new tab)</span></a>' : '') +
+        return '<li><article class="pcard" id="card-' + esc(p.id) + '">' +
+            '<div class="pcard-media">' + coverOf(p) + status + shots + '</div>' +
+            '<div class="pcard-body">' +
+                '<p class="pcard-meta"><strong>' + esc(cats) + '</strong><span>' + esc(metaOf(p)) + '</span></p>' +
+                '<h3><button type="button" class="pcard-open" data-project="' + esc(p.id) + '">' + esc(p.title) + '<span class="visually-hidden">: view project details</span></button></h3>' +
+                '<p class="pcard-summary">' + esc(p.summary) + '</p>' +
+                '<ul class="pcard-tags" aria-label="Technologies">' + (p.tech || []).slice(0, 5).map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
+                '<div class="pcard-foot"><span class="pcard-more" aria-hidden="true">View details</span>' +
+                    (ext ? '<a class="pcard-link" href="' + esc(ext.url) + '" target="_blank" rel="noopener">' + (isGH ? GH + 'View code' : EXT + 'Kanz showcase') + '<span class="visually-hidden"> (opens in a new tab)</span></a>' : '') +
                 '</div>' +
-            '</div>';
-        panel.classList.remove('swap');
-        void panel.offsetWidth;
-        panel.classList.add('swap');
+            '</div>' +
+        '</article></li>';
+    }).join('');
+    // Kept for the skill chips and course links: bring a card into view and highlight it briefly
+    function selectProject(id) {
+        const card = $('#card-' + id);
+        if (!card) return;
+        card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
     }
-    function selectProject(id, focus) {
-        const p = byId[id];
-        if (!p) return;
-        tabs.forEach((t) => {
-            const on = t.dataset.id === id;
-            t.setAttribute('aria-selected', String(on));
-            t.tabIndex = on ? 0 : -1;
-            if (on && focus) { t.focus(); }
-            if (on) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        });
-        renderPanel(p);
-    }
-    tabs.forEach((t, i) => {
-        t.addEventListener('click', () => selectProject(t.dataset.id));
-        t.addEventListener('keydown', (e) => {
-            const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-            if (step) { e.preventDefault(); selectProject(tabs[(i + step + tabs.length) % tabs.length].dataset.id, true); }
-        });
-    });
-    if (PROJECTS.length) renderPanel(PROJECTS[0]);
 
     // Case study dialog
     const modal = $('#projectModal');
     const ul = (items) => items && items.length ? '<ul>' + items.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '';
     const tagList = (items) => items && items.length ? '<ul class="cs-tags">' + items.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '';
     const part = (title, html) => html ? '<section class="cs-part"><h3>' + esc(title) + '</h3>' + html + '</section>' : '';
+    let currentShots = [];
+    function showShot(car, i) {
+        const n = currentShots.length;
+        i = (i + n) % n;
+        car.dataset.index = i;
+        const img = $('.cs-shot', car), shot = currentShots[i];
+        img.style.opacity = 0;
+        img.onload = () => { img.style.opacity = 1; };
+        img.src = shot.src; img.alt = shot.alt || '';
+        $('.cs-caption', car).textContent = shot.caption || '';
+        const c = $('.cs-count', car); if (c) c.textContent = (i + 1) + ' / ' + n;
+        $$('.cs-thumb', car).forEach((t, k) => { if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+    }
+    modal.addEventListener('click', (e) => {
+        const car = e.target.closest('.cs-carousel');
+        if (!car) return;
+        const i = +car.dataset.index;
+        if (e.target.closest('.cs-prev')) showShot(car, i - 1);
+        else if (e.target.closest('.cs-next')) showShot(car, i + 1);
+        else if (e.target.closest('.cs-thumb')) showShot(car, +e.target.closest('.cs-thumb').dataset.shot);
+    });
+    modal.addEventListener('keydown', (e) => {
+        const car = $('.cs-carousel', modal);
+        if (!car || currentShots.length < 2 || !car.contains(document.activeElement)) return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); showShot(car, +car.dataset.index - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); showShot(car, +car.dataset.index + 1); }
+    });
     function openProject(id, from) {
         const p = byId[id];
         if (!p) return;
         $('#modalKind').textContent = (p.categories || []).map((c) => CATEGORIES[c]).filter(Boolean).join(', ');
         $('#modalTitle').textContent = p.title;
         const facts = [['Course', courseName(p)], ['Type', p.kind], ['When', p.period], ['Status', STATUS[p.status]]].filter(([, v]) => v);
-        const gallery = p.images && p.images.length
-            ? '<div class="cs-gallery">' + p.images.map((img) => '<figure><img src="' + esc(img.src) + '" alt="' + esc(img.alt) + '" loading="lazy"><figcaption>' + esc(img.caption || '') + '</figcaption></figure>').join('') + '</div>'
+        const imgs = p.images && p.images.length ? p.images : (p.cover ? [p.cover] : []);
+        const gallery = imgs.length
+            ? '<div class="cs-carousel" data-index="0" role="group" aria-roledescription="carousel" aria-label="' + esc(p.title) + ' screenshots">' +
+                '<div class="cs-stage"><img class="cs-shot" src="' + esc(imgs[0].src) + '" alt="' + esc(imgs[0].alt || '') + '">' +
+                (imgs.length > 1 ? '<button type="button" class="cs-nav cs-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+                                   '<button type="button" class="cs-nav cs-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>' : '') +
+                '</div>' +
+                '<div class="cs-cap"><p class="cs-caption">' + esc(imgs[0].caption || '') + '</p>' + (imgs.length > 1 ? '<p class="cs-count" aria-live="polite">1 / ' + imgs.length + '</p>' : '') + '</div>' +
+                (imgs.length > 1 ? '<div class="cs-thumbs">' + imgs.map((img, k) => '<button type="button" class="cs-thumb" data-shot="' + k + '" aria-label="Show screenshot ' + (k + 1) + '"' + (k ? '' : ' aria-current="true"') + '><img src="' + esc(img.src) + '" alt="" loading="lazy"></button>').join('') + '</div>' : '') +
+              '</div>'
             : '';
+        currentShots = imgs;
         const links = (p.links || []).map((l) => '<a class="btn btn-primary btn-small" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>').join('');
         $('#modalBody').innerHTML =
             '<dl class="cs-facts">' + facts.map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl>' +
@@ -266,11 +276,10 @@
         const t = e.target.closest('[data-project]');
         if (!t) return;
         e.preventDefault();
-        if (t.classList.contains('course-link')) selectProject(t.dataset.project);
         openProject(t.dataset.project, t);
     });
     const deep = location.hash.match(/^#project-([\w-]+)$/);
-    if (deep && byId[deep[1]]) setTimeout(() => { selectProject(deep[1]); openProject(deep[1]); }, 80);
+    if (deep && byId[deep[1]]) setTimeout(() => openProject(deep[1]), 80);
 
     /* =====================================================
        5. Certificates

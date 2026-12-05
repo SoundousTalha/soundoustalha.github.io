@@ -5,11 +5,11 @@ Single-page personal portfolio for CS3081 Artificial Intelligence (Effat Univers
 ## Structure
 
 ```
-index.html              The page: hero, about, education, skills, project showcase, certificates, beyond the classroom, contact
+index.html              The page: hero, about (with experience and recognition), academic journey, skills, project gallery, certificates, contact
 css/style.css           All styles; colors and fonts are variables at the top (dark theme just below)
 js/projects.js          Project content: cards and case studies
 js/certificates.js      Certificate gallery content
-js/script.js            Menu, theme, skills and code card, project showcase and case studies, certificate gallery, contact
+js/script.js            Menu, theme, skills and code card, project gallery and case studies, certificate gallery, contact
 images/projects/        Project screenshots (WebP)
 images/certificates/    Certificate previews (WebP, personal codes removed)
 fonts/                  Self-hosted Manrope (SIL Open Font License)
@@ -27,7 +27,8 @@ fonts/                  Self-hosted Manrope (SIL Open Font License)
 **Show or hide a project:** in `js/projects.js`, only projects with `show: true` appear on the site. The other projects stay in the file for later; add `show: true` to publish one.
 
 **Add a project:** copy an entry in `js/projects.js` (the comment at the top explains each field). Leave out anything you don't have; empty parts of the case study are hidden automatically.
-- Screenshot: save it in `images/projects/<name>/` and set `cover: { src: '…', alt: '…' }` for the card. Use `images: [...]` for the case-study gallery.
+- Screenshot: save it in `images/projects/<name>/` and set `cover: { src: '…', alt: '…' }` for the gallery card (any size works; it is shown at 16:10). Add `images: [{ src, alt, caption }, …]` for the screenshot carousel in the case study. Without a cover, the card shows a plain illustrated cover.
+- New projects appear as new cards in the two-column gallery automatically, in the order of the list.
 - `skills` lists the skill keys (the `data-skill` values in `index.html`) the project genuinely uses. Those skills become clickable in the Skills section.
 - To link a course to a project, add `<button type="button" class="course-link" data-project="PROJECT-ID">Label</button>` to that course in `index.html`.
 
